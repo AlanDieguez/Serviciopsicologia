@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio Virtual de Psicología</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #e76f51;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(74, 111, 165, 0.8), rgba(74, 111, 165, 0.9)), url('https://via.placeholder.com/1920x1080');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #d45c3f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-color);
+        }
+        
+        /* Mission & Vision */
+        .mission-vision {
+            background-color: white;
+        }
+        
+        .mv-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .mv-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .mv-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mv-box h3 i {
+            margin-right: 10px;
+        }
+        
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Virtual Attention */
+        .virtual-attention {
+            background-color: var(--light-color);
+        }
+        
+        .va-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .va-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .va-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .webinar-list {
+            margin: 20px 0;
+        }
+        
+        .webinar-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .webinar-list i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+    
+        .media-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .media-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .media-thumb {
+            height: 150px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .media-info {
+            padding: 15px;
+        }
+        
+        .media-info h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        /* Articles */
+        .articles {
+            background-color: var(--light-color);
+        }
+        
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .article-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .article-img {
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .article-content {
+            padding: 20px;
+        }
+        
+        .article-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .read-more {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+       
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+     
+        .contact {
+            background-color: var(--light-color);
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Professional Identity */
+        .professional-identity {
+            background-color: white;
+        }
+        
+        .pi-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .pi-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .pi-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .values-list {
+            margin: 20px 0;
+        }
+        
+        .values-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .values-list i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-img">
+                        <!-- AQUÍ COLOCA TU LOGO -->
+                        LOGO
+                    </div>
+                    <div class="logo-text">Consultorio Psicológico</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#mision-vision">Misión y Visión</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#atencion-virtual">Atención Virtual</a></li>
+                    <li><a href="#multimedia">Multimedia</a></li>
+                    <li><a href="#articulos">Artículos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section / Inicio -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Bienvenido a Nuestro Consultorio Virtual de Psicología</h1>
+            <p>Ofrecemos apoyo psicológico profesional para mejorar tu bienestar emocional y mental, tanto de forma presencial como virtual.</p>
+            <a href="#contacto" class="btn">Solicitar Consulta</a>
+        </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="mission-vision" id="mision-vision">
+        <div class="container">
+            <div class="section-title">
+                <h2>Misión y Visión</h2>
+                <p>Conoce los principios que guían nuestro trabajo y nuestro compromiso con tu bienestar</p>
+            </div>
+            <div class="mv-container">
+                <div class="mv-box">
+                    <h3><i class="fas fa-bullseye"></i> Nuestra Misión</h3>
+                    <p>Brindar servicios psicológicos de calidad, accesibles y personalizados que promuevan el bienestar emocional, el desarrollo personal y la salud mental de nuestros pacientes, utilizando enfoques terapéuticos basados en evidencia científica.</p>
+                </div>
+                <div class="mv-box">
+                    <h3><i class="fas fa-eye"></i> Nuestra Visión</h3>
+                    <p>Ser un referente en el ámbito de la psicología clínica e industrial, reconocido por nuestra excelencia profesional, ética y compromiso con el desarrollo integral de las personas y las organizaciones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servicios Psicológicos</h2>
+                <p>Ofrecemos una amplia gama de servicios profesionales adaptados a tus necesidades</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+<img src="C:\Users\Adrian\Desktop\imagenes\individual.jpg">
+                        
+                    </div>
+                    <div class="service-content">
+                        <h3>Terapia Individual</h3>
+                        <p>Atención personalizada para abordar problemas emocionales, de conducta o de adaptación, utilizando enfoques terapéuticos efectivos.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                       <img src="C:\Users\Adrian\Desktop\imagenes\pareja.jpg">
+                        
+                    </div>
+                    <div class="service-content">
+                        <h3>Terapia de Pareja</h3>
+                        <p>Espacio para mejorar la comunicación, resolver conflictos y fortalecer la relación de pareja desde un enfoque constructivo.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                         <img src="C:\Users\Adrian\Desktop\imagenes\consultoria.jpg">
+                        
+                    </div>
+                    <div class="service-content">
+                        <h3>Consultoría Organizacional</h3>
+                        <p>Asesoría en gestión del talento humano, clima laboral, empowerment y desarrollo organizacional para empresas e instituciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atención Virtual -->
+    <section class="virtual-attention" id="atencion-virtual">
+        <div class="container">
+            <div class="section-title">
+                <h2>Atención Virtual y Webinars</h2>
+                <p>Accede a nuestros servicios desde la comodidad de tu hogar u oficina</p>
+            </div>
+            <div class="va-container">
+                <div class="va-content">
+                    <h3>Sesiones en Línea</h3>
+                    <p>Ofrecemos consultas psicológicas a través de videollamadas seguras y confidenciales, con la misma calidad que nuestras sesiones presenciales.</p>
+                    
+                    <h4>Próximos Webinars</h4>
+                    <ul class="webinar-list">
+                        <li><i class="fas fa-video"></i> Manejo del Estrés en Tiempos de Cambio - 15 de Noviembre</li>
+                        <li><i class="fas fa-video"></i> Comunicación Asertiva en el Ámbito Laboral - 22 de Noviembre</li>
+                        <li><i class="fas fa-video"></i> Estrategias para Mejorar el Clima Laboral - 29 de Noviembre</li>
+                    </ul>
+                    
+                    <a href="#" class="btn">Reservar Sesión Virtual</a>
+                </div>
+                <div class="va-image">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\videoconferencia.jpg">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Multimedia -->
+    <section id="multimedia">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recursos Multimedia</h2>
+                <p>Explora nuestros videos, podcasts y material educativo</p>
+            </div>
+            
+            <div class="media-tabs">
+                <button class="tab-btn active" data-tab="videos">Videos</button>
+                <button class="tab-btn" data-tab="podcasts">Podcasts</button>
+                <button class="tab-btn" data-tab="streaming">Streaming</button>
+            </div>
+            
+            <div class="tab-content active" id="videos">
+                <div class="media-grid">
+                    <div class="media-item">
+                        <div class="media-thumb">
+                              <img src="C:\Users\Adrian\Desktop\imagenes\tecnicas.png">
+                            
+                        </div>
+                        <div class="media-info">
+                            <h4>Técnicas de Relajación</h4>
+                            <p>Ejercicios prácticos para reducir la ansiedad</p>
+                        </div>
+                    </div>
+                    <div class="media-item">
+                        <div class="media-thumb">
+                             <img src="C:\Users\Adrian\Desktop\imagenes\inteligencia.jpg">
+                            
+                        </div>
+                        <div class="media-info">
+                            <h4>Inteligencia Emocional</h4>
+                            <p>Desarrolla tus habilidades emocionales</p>
+                        </div>
+                    </div>
+                    <div class="media-item">
+                        <div class="media-thumb">
+                             <img src="C:\Users\Adrian\Desktop\imagenes\conflictos.png">
+                          
+                        </div>
+                        <div class="media-info">
+                            <h4>Resolución de Conflictos</h4>
+                            <p>Estrategias para manejar desacuerdos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="podcasts">
+                <div class="media-grid">
+                    <div class="media-item">
+                        <div class="media-thumb">
+                            <!-- AQUÍ COLOCA LA PORTADA DEL PODCAST -->
+                            PORTADA PODCAST 1
+                        </div>
+                        <div class="media-info">
+                            <h4>Psicología y Bienestar</h4>
+                            <p>Episodio 15: Mindfulness en la vida diaria</p>
+                        </div>
+                    </div>
+                    <div class="media-item">
+                        <div class="media-thumb">
+                            <!-- AQUÍ COLOCA LA PORTADA DEL PODCAST -->
+                            PORTADA PODCAST 2
+                        </div>
+                        <div class="media-info">
+                            <h4>Desarrollo Personal</h4>
+                            <p>Episodio 12: Cómo establecer metas realistas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artículos -->
+    <section class="articles" id="articulos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Artículos y Temas Psicológicos</h2>
+                <p>Información actualizada sobre salud mental, conducta humana y bienestar</p>
+            </div>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-img">
+                       <img src="C:\Users\Adrian\Desktop\imagenes\estreslaboral.png">
+                       
+                    </div>
+                    <div class="article-content">
+                        <h3>Gestión del Estrés Laboral</h3>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 15 Oct, 2025</span>
+                            <span><i class="far fa-clock"></i> 5 min lectura</span>
+                        </div>
+                        <p>Estrategias efectivas para manejar el estrés en el entorno laboral y mejorar tu productividad.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                         <img src="C:\Users\Adrian\Desktop\imagenes\musica.png">
+                        
+                    </div>
+                    <div class="article-content">
+                        <h3>musicoterapia </h3>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 8 Oct, 2025</span>
+                            <span><i class="far fa-clock"></i> 7 min lectura</span>
+                        </div>
+                        <p>podriamos describirla como el uso adaptado de los elementos muiscales con fines no musicales que estan destinados a la mejora terapeutica de las condiciones de vida de las personas</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                         <img src="C:\Users\Adrian\Desktop\imagenes\neuro.jpg">
+                        
+                    </div>
+                    <div class="article-content">
+                        <h3>psiconeurologia</h3>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 1 Oct, 2025</span>
+                            <span><i class="far fa-clock"></i> 6 min lectura</span>
+                        </div>
+                        <p>es una disciplina científica que se sitúa en la intersección de la neurología y la psicología</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galería de Imágenes</h2>
+                <p>Conoce nuestras instalaciones y actividades</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\consultorio1.jpg">
+                   
+                </div>
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\consultorio2.jpg">
+                    
+                </div>
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\actividad.jpg">
+                    
+                </div>
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\equipo.jpg">
+                    
+                </div>
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\taller.jpg">
+                   
+                </div>
+                <div class="gallery-item">
+                     <img src="C:\Users\Adrian\Desktop\imagenes\confe.png">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Ponte en contacto con nosotros para solicitar información o agendar una cita</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Dirección</h4>
+                            <p><!-- AQUÍ COLOCA TU DIRECCIÓN --> edificio avia zona 9 Gt</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Teléfono</h4>
+                            <p><!-- AQUÍ COLOCA TU TELÉFONO --> +502 35671713</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p><!-- AQUÍ COLOCA TU EMAIL --> asotoj03@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p><!-- AQUÍ COLOCA TU NÚMERO DE WHATSAPP --> +502 35671713</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envíanos un Mensaje</h3>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Teléfono">
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Selecciona un servicio</option>
+                                <option value="terapia-individual">Terapia Individual</option>
+                                <option value="terapia-pareja">Terapia de Pareja</option>
+                                <option value="musicoterapia">musicoterapia</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Mensaje" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identidad Profesional -->
+    <section class="professional-identity">
+        <div class="container">
+            <div class="section-title">
+                <h2>Identidad Profesional</h2>
+                <p>Ética, estética y profesionalismo en nuestro trabajo</p>
+            </div>
+            <div class="pi-container">
+                <div class="pi-content">
+                    <h3>Nuestro Compromiso</h3>
+                    <p>Como profesionales de la psicología, nos regimos por los más altos estándares éticos y de calidad en la atención a nuestros pacientes y clientes.</p>
+                    
+                    <h4>Valores Fundamentales</h4>
+                    <ul class="values-list">
+                        <li><i class="fas fa-check-circle"></i> Confidencialidad absoluta en todas las sesiones</li>
+                        <li><i class="fas fa-check-circle"></i> Respeto por la diversidad y individualidad</li>
+                        <li><i class="fas fa-check-circle"></i> Enfoque basado en evidencia científica</li>
+                        <li><i class="fas fa-check-circle"></i> Compromiso con el desarrollo integral</li>
+                        <li><i class="fas fa-check-circle"></i> Actualización profesional continua</li>
+                    </ul>
+                </div>
+                <div class="pi-image">
+                    <!-- AQUÍ COLOCA TU FOTO PROFESIONAL -->
+                    FOTO PROFESIONAL
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Consultorio Psicológico</h3>
+                    <p>Ofrecemos servicios de psicología clínica e industrial con profesionalismo, ética y compromiso con tu bienestar.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#atencion-virtual">Atención Virtual</a></li>
+                        <li><a href="#articulos">Artículos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div
